@@ -3,9 +3,19 @@ import { Billboard } from '@/type'
 const URL_BILLBOARDS = `${process.env.NEXT_PUBLIC_API_URL}/billboards?limit=1`
 
 const getBillboards = async (): Promise<Billboard[]> => {
-  const res = await fetch(URL_BILLBOARDS)
+  try {
+    const res = await fetch(URL_BILLBOARDS, {
+      next: { revalidate: 3600 }, // Revalidate every hour
+    })
 
-  return res.json()
+    if (!res.ok) {
+      return []
+    }
+
+    return res.json()
+  } catch {
+    return []
+  }
 }
 
 export default getBillboards

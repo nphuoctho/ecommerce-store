@@ -11,19 +11,29 @@ interface Query {
 }
 
 const getProducts = async (query: Query): Promise<Product[]> => {
-  const params = new URLSearchParams()
+  try {
+    const params = new URLSearchParams()
 
-  if (query.categoryId) params.set('categoryId', query.categoryId)
-  if (query.colorId) params.set('colorId', query.colorId)
-  if (query.sizeId) params.set('sizeId', query.sizeId)
-  if (query.isFeatured !== undefined) params.set('isFeatured', String(query.isFeatured))
-  params.set('limit', String(query.limit || 10))
+    if (query.categoryId) params.set('categoryId', query.categoryId)
+    if (query.colorId) params.set('colorId', query.colorId)
+    if (query.sizeId) params.set('sizeId', query.sizeId)
+    if (query.isFeatured !== undefined) params.set('isFeatured', String(query.isFeatured))
+    params.set('limit', String(query.limit || 10))
 
-  const url = `${URL}?${params.toString()}`
+    const url = `${URL}?${params.toString()}`
 
-  const res = await fetch(url)
+    const res = await fetch(url, {
+      next: { revalidate: 3600 }, // Revalidate every hour
+    })
 
-  return res.json()
+    if (!res.ok) {
+      return []
+    }
+
+    return res.json()
+  } catch (error) {
+    return []
+  }
 }
 
 export default getProducts

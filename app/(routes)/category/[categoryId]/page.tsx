@@ -6,6 +6,7 @@ import MobileFilter from '@/app/(routes)/category/[categoryId]/components/mobile
 import Billboard from '@/components/billboard'
 import NoResults from '@/components/ui/no-result'
 import ProductCard from '@/components/ui/product-card'
+import { notFound } from 'next/navigation'
 import { FC } from 'react'
 import Filter from './components/filter'
 
@@ -31,6 +32,10 @@ const CategoryPage: FC<CategoryPageProps> = async ({ params, searchParams }) => 
     getColors(categoryId),
     getCategory(categoryId),
   ])
+
+  if (!category) {
+    notFound()
+  }
 
   return (
     <div className=''>

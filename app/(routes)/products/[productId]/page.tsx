@@ -6,10 +6,16 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { formatter } from '@/lib/utils'
 import { ShoppingCart } from 'lucide-react'
+import { notFound } from 'next/navigation'
 
 const ProductPage = async ({ params }: { params: Promise<{ productId: string }> }) => {
   const { productId } = await params
   const product = await getProduct(productId)
+
+  if (!product) {
+    notFound()
+  }
+
   const suggestedProducts = await getProducts({ categoryId: product.category.id, limit: 4 })
 
   return (
