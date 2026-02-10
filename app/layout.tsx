@@ -1,25 +1,33 @@
-import type { Metadata } from "next";
-import { Urbanist } from "next/font/google";
-import "./globals.css";
+import Footer from '@/components/footer'
+import NavBar from '@/components/nav-bar'
+import type { Metadata } from 'next'
+import { Urbanist } from 'next/font/google'
+import './globals.css'
 
 const urbanist = Urbanist({
-  variable: "--font-urbanist-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-urbanist-sans',
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
-  title: "Ecommerce Store",
-  description: "Ecommerce Store",
-};
+  title: 'Ecommerce Store',
+  description: 'Ecommerce Store',
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${urbanist.className} antialiased`}>{children}</body>
+    <html lang='en'>
+      <body className={`${urbanist.className} antialiased`}>
+        <div className='mx-auto max-w-(--breakpoint-xl) px-4 sm:px-5 md:px-6'>
+          <NavBar />
+          {children}
+          <Footer />
+        </div>
+      </body>
     </html>
-  );
+  )
 }
