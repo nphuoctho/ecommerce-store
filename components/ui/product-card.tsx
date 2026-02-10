@@ -1,6 +1,10 @@
+'use client'
+
+import ProductDialog from '@/components/product-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import useCart from '@/hooks/use-cart'
 import { formatter } from '@/lib/utils'
 import { Product } from '@/type'
 import { ShoppingCart } from 'lucide-react'
@@ -13,6 +17,8 @@ interface ProductCardProps {
 }
 
 const ProductCard: FC<ProductCardProps> = ({ product }) => {
+  const cart = useCart()
+
   return (
     <Card className='relative mx-auto w-full max-w-sm pt-0 overflow-hidden gap-4 pb-4'>
       <Link href={`/products/${product.id}`}>
@@ -35,8 +41,9 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
           {formatter.format(Number(product.price))}
         </p>
       </CardHeader>
-      <CardFooter className='px-4'>
-        <Button className='w-full'>
+      <CardFooter className='px-4 space-x-2'>
+        <ProductDialog product={product} />
+        <Button onClick={() => cart.addItem(product)}>
           <ShoppingCart />
           Add to cart
         </Button>

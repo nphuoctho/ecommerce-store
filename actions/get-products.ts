@@ -12,7 +12,7 @@ interface Query {
 
 const getProducts = async (query: Query): Promise<Product[]> => {
   const params = new URLSearchParams()
-  
+
   if (query.categoryId) params.set('categoryId', query.categoryId)
   if (query.colorId) params.set('colorId', query.colorId)
   if (query.sizeId) params.set('sizeId', query.sizeId)

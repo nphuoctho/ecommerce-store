@@ -2,6 +2,7 @@ import getCategory from '@/actions/get-category'
 import getColors from '@/actions/get-colors'
 import getProducts from '@/actions/get-products'
 import getSizes from '@/actions/get-sizes'
+import MobileFilter from '@/app/(routes)/category/[categoryId]/components/mobile-filter'
 import Billboard from '@/components/billboard'
 import NoResults from '@/components/ui/no-result'
 import ProductCard from '@/components/ui/product-card'
@@ -26,8 +27,8 @@ const CategoryPage: FC<CategoryPageProps> = async ({ params, searchParams }) => 
       colorId,
       sizeId,
     }),
-    getSizes(),
-    getColors(),
+    getSizes(categoryId, 12),
+    getColors(categoryId),
     getCategory(categoryId),
   ])
 
@@ -36,6 +37,7 @@ const CategoryPage: FC<CategoryPageProps> = async ({ params, searchParams }) => 
       <Billboard data={category.billboard} />
       <div className='px-4 sm:px-6 lg:px-8 pb-24'>
         <div className='lg:grid lg:grid-cols-5 lg:gap-x-8'>
+          <MobileFilter sizes={sizes} colors={colors} />
           <div className='hidden lg:block'>
             <Filter valueKey='sizeId' name='Sizes' data={sizes} />
             <Filter valueKey='colorId' name='Colors' data={colors} />
